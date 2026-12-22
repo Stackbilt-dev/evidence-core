@@ -1,6 +1,6 @@
 import type { MergeableEvidence, ValidationResult } from '../evidence-validator.js';
 
-export const EVIDENCE_CORE_VERSION = '@stackbilt/evidence-core@0.1.0';
+export const EVIDENCE_CORE_VERSION = '@stackbilt/evidence-core@0.1.1';
 
 /** Shape-compatible with audit-chain's writeRecord() options (minus bindings + chainHead). */
 export interface EvidenceAuditRecord {

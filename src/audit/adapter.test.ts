@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import pkg from '../../package.json';
 import { toAuditPayload, toAssetsAuditPayload, EVIDENCE_CORE_VERSION } from './adapter';
 import type { ValidationResult } from '../evidence-validator';
 
@@ -120,5 +121,11 @@ describe('toAssetsAuditPayload', () => {
     expect(record.payload.caseStudiesAdded).toBe(0);
     expect(record.payload.citationsAdded).toBe(0);
     expect(record.payload.visualsAdded).toBe(0);
+  });
+});
+
+describe('EVIDENCE_CORE_VERSION', () => {
+  it('matches package.json', () => {
+    expect(EVIDENCE_CORE_VERSION).toBe(`${pkg.name}@${pkg.version}`);
   });
 });

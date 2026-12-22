@@ -1,4 +1,4 @@
-export const EVIDENCE_CORE_VERSION = '@stackbilt/evidence-core@0.1.0';
+export const EVIDENCE_CORE_VERSION = '@stackbilt/evidence-core@0.1.1';
 /**
  * Usage with audit-chain:
  *   const record = toAuditPayload(result, { contentId });
