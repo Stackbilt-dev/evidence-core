@@ -1,4 +1,4 @@
-import type { EvidencePillar } from '../evidence-validator';
+import type { EvidencePillar } from '../evidence-validator.js';
 export interface EvidenceAuditEventBase {
     event_type: string;
     namespace: string;

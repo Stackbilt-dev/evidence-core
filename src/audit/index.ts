@@ -9,12 +9,12 @@ export type {
   EvidenceRedraftCompleted,
   EvidenceValidationCompleted,
   EvidenceValidationStarted,
-} from './events';
+} from './events.js';
 
-export type { EvidenceAuditRecord, ToAuditPayloadOptions } from './adapter';
+export type { EvidenceAuditRecord, ToAuditPayloadOptions } from './adapter.js';
 
 export {
   EVIDENCE_CORE_VERSION,
   toAssetsAuditPayload,
   toAuditPayload,
-} from './adapter';
+} from './adapter.js';

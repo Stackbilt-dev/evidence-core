@@ -2,6 +2,11 @@
 
 All notable changes to `@stackbilt/evidence-core` will be documented in this file.
 
+## [Unreleased]
+
+### Fixed
+- The package now loads in Node's ES module loader. Relative imports lacked `.js` extensions, so `import '@stackbilt/evidence-core'` failed with `ERR_MODULE_NOT_FOUND` outside a bundler. `tsconfig.json` now uses `NodeNext`, which makes a missing extension a compile error.
+
 ## [0.1.0] - Unreleased
 
 ### Added
