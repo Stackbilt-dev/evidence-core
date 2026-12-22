@@ -73,7 +73,7 @@ You can also supply a custom `EvidencePolicy` via `options.policy`.
 A JSON Schema for modeling an evidence asset library (case studies, customer quotes, original visuals, proprietary data, etc.) is exported at `@stackbilt/evidence-core/schema`:
 
 ```ts
-import schema from '@stackbilt/evidence-core/schema' assert { type: 'json' };
+import schema from '@stackbilt/evidence-core/schema' with { type: 'json' };
 ```
 
 The schema is a reference contract; storage is left to the consumer (D1, Postgres, flat file, etc.). The companion `mergeEvidence(content, evidence)` helper injects library-retrieved evidence into a draft.
@@ -120,7 +120,7 @@ The `./audit` export provides audit trail hooks for validation and evidence-merg
 ```ts
 toAuditPayload(result: ValidationResult, options: ToAuditPayloadOptions): EvidenceAuditRecord
 ```
-Converts a `validateEvidence()` result into an audit record. Records the event type based on validation outcome (gaps detected, validation completed, etc.).
+Converts a `validateEvidence()` result into an audit record. The event type is always `evidence.validation.completed`; the outcome is in `payload.hasGaps` and `payload.gapCount`.
 
 ```ts
 toAssetsAuditPayload(evidence: MergeableEvidence, options: ToAuditPayloadOptions): EvidenceAuditRecord
@@ -133,7 +133,7 @@ Records the assets-merge event after calling `mergeEvidence()`.
 import { validateEvidence, mergeEvidence } from '@stackbilt/evidence-core';
 import { toAuditPayload, toAssetsAuditPayload } from '@stackbilt/evidence-core/audit';
 // audit-chain is optional — wire it at the app layer, not imported here
-import { writeRecord, getChainHead } from '@stackbilt/audit-chain';
+import { writeRecord } from '@stackbilt/audit-chain';
 
 const contentId = 'article:uuid-12345';
 const content = { text: '...', author: 'Jane Doe' };
@@ -146,16 +146,19 @@ const record = toAuditPayload(result, {
   actor: 'user:operator-id',         // optional, defaults to 'system:evidence-engine'
 });
 
-// Wire with audit-chain if available
-const chainHead = await getChainHead(bindings, record.namespace);
-await writeRecord(bindings, { ...record, chainHead });
+// Wire with audit-chain if available. loadChainHead and saveChainHead are yours to
+// supply: keep the head outside R2, start from audit-chain's GENESIS_HASH, and
+// write one record at a time per namespace.
+const chainHead = await loadChainHead(record.namespace);
+const { newChainHead } = await writeRecord(bindings, { ...record, chainHead });
+await saveChainHead(record.namespace, newChainHead);
 
 // After merging evidence assets
 const evidence = { caseStudies: [...], citations: [...] };
 const mergedContent = mergeEvidence(content, evidence);
 const assetsRecord = toAssetsAuditPayload(evidence, { contentId });
-const updatedHead = await getChainHead(bindings, assetsRecord.namespace);
-await writeRecord(bindings, { ...assetsRecord, chainHead: updatedHead });
+const merged = await writeRecord(bindings, { ...assetsRecord, chainHead: newChainHead });
+await saveChainHead(assetsRecord.namespace, merged.newChainHead);
 ```
 
 ### Namespace conventions

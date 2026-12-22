@@ -4,10 +4,14 @@ All notable changes to `@stackbilt/evidence-core` will be documented in this fil
 
 ## [Unreleased]
 
-### Fixed
-- The package now loads in Node's ES module loader. Relative imports lacked `.js` extensions, so `import '@stackbilt/evidence-core'` failed with `ERR_MODULE_NOT_FOUND` outside a bundler. `tsconfig.json` now uses `NodeNext`, which makes a missing extension a compile error.
+## [0.1.1] - 2026-12-22
 
-## [0.1.0] - Unreleased
+### Fixed
+- The package now loads in Node's ES module loader and in webpack 5. Relative imports lacked `.js` extensions, so `import '@stackbilt/evidence-core'` failed with a module-not-found error. TypeScript projects using `node16` or `nodenext` got errors, or lost the types silently with `skipLibCheck` on. `tsconfig.json` now uses `NodeNext`, which makes a missing extension a compile error (#4).
+- README: the audit example imported `getChainHead`, which `@stackbilt/audit-chain` doesn't export, and the schema import used syntax that current Node rejects.
+- The `./audit` adapter tests now run with the rest of the suite.
+
+## [0.1.0] - 2026-05-05
 
 ### Added
 - Initial extraction from `aegis-daemon` (`web/src/lib/evidence/`).
@@ -24,4 +28,3 @@ All notable changes to `@stackbilt/evidence-core` will be documented in this fil
 
 ### Notes
 - Pre-1.0; API may still change.
-- Published to npm as `0.1.0`; `main` has moved ahead of that tag (mergeEvidence type-tightening, the `./audit` subpath) — consumers tracking latest should use `github:Stackbilt-dev/evidence-core#main` until the next npm publish.

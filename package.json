@@ -1,6 +1,6 @@
 {
   "name": "@stackbilt/evidence-core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "E-E-A-T content-quality validator: Google policy-versioned gap detection for AI-generated content",
   "type": "module",
   "main": "dist/index.js",
