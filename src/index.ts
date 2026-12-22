@@ -3,7 +3,7 @@ export {
   mergeEvidence,
   DEFAULT_EVIDENCE_POLICY_VERSION,
   EVIDENCE_POLICY_PRESETS,
-} from './evidence-validator';
+} from './evidence-validator.js';
 
 export type {
   AuthoritativenessRequirements,
@@ -30,4 +30,4 @@ export type {
   TrustworthinessRequirements,
   ValidationOptions,
   ValidationResult,
-} from './evidence-validator';
+} from './evidence-validator.js';

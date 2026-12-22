@@ -1,4 +1,4 @@
-import type { MergeableEvidence, ValidationResult } from '../evidence-validator';
+import type { MergeableEvidence, ValidationResult } from '../evidence-validator.js';
 
 export const EVIDENCE_CORE_VERSION = '@stackbilt/evidence-core@0.1.0';
 
